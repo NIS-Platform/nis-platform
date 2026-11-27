@@ -1,0 +1,82 @@
+# ============================================================================
+# منصة نظم المعلومات — Apache / InfinityFree Security, Caching, GZIP & Stealth Routing
+# ============================================================================
+Options -Indexes
+
+# --- Detect HTTPS (direct or behind InfinityFree / Cloudflare reverse proxy) ---
+<IfModule mod_setenvif.c>
+    SetEnvIf HTTPS "^on$" NIS_HTTPS=1
+    SetEnvIf X-Forwarded-Proto "^https$" NIS_HTTPS=1
+</IfModule>
+
+# --- Security HTTP Headers (Applied to all responses including static assets) ---
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "no-referrer"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), display-capture=(), payment=(), usb=()"
+    Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+    Header always set Cross-Origin-Resource-Policy "same-origin"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" env=NIS_HTTPS
+    <FilesMatch "\.(html|htm|css|js|mjs|json|png|jpg|jpeg|webp|gif|svg|ico|woff|woff2|ttf|txt|pdf|xml)$">
+        Header set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://i.ytimg.com https://img.youtube.com; media-src 'self' blob: data:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        Header set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://i.ytimg.com https://img.youtube.com; media-src 'self' blob: data:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" env=NIS_HTTPS
+    </FilesMatch>
+    Header always unset X-Powered-By
+    Header unset Server
+</IfModule>
+
+# --- GZIP Compression (Faster Loads on Mobile Networks) ---
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# --- Browser Caching for Static Assets (Cuts InfinityFree Daily Hits by ~70%) ---
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType text/javascript "access plus 7 days"
+    ExpiresByType image/jpeg "access plus 14 days"
+    ExpiresByType image/png "access plus 14 days"
+    ExpiresByType image/webp "access plus 14 days"
+    ExpiresByType image/svg+xml "access plus 14 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|mjs|png|jpg|jpeg|webp|gif|svg|ico|woff|woff2|ttf)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+        Header append Vary Accept-Encoding
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Force HTTP -> HTTPS 301 Redirect in production (skip localhost / 127.0.0.1 for local dev)
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+    # Block direct web access to internal directories, documentation & sensitive files
+    RewriteRule ^(config|includes|sql|views|docs)(/|$) - [F,L,NC]
+    RewriteRule \.(md|yml|yaml|sql)$ - [F,L,NC]
+    RewriteRule ^Dockerfile$ - [F,L,NC]
+    RewriteRule ^students\.php$ - [F,L,NC]
+    RewriteRule ^README\.md$ - [F,L,NC]
+
+    # Allow real existing files and directories
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Route clean secret portal slugs (e.g. /ceo-hq-901) to stealth gate.php?portal=...
+    RewriteRule ^([A-Za-z0-9_-]{3,80})/?$ gate.php?portal=$1 [L,QSA]
+</IfModule>
+
+<FilesMatch "^(\.htaccess|\.bootstrapped|schema\.sql|students\.php|README\.md)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>

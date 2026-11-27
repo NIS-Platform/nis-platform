@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive Mind-Map Explorer for NIS Learning Platform: Folders, Files, System Design, and 27 Relational Database Tables">
+    <title>NIS Platform — Interactive Architecture &amp; Database Mind Map (V7.0)</title>
+    <link rel="stylesheet" href="./mindmap.css">
+</head>
+<body>
+    <header class="mm-topbar">
+        <div class="mm-brand">
+            <span class="mm-logo">NIS</span>
+            <div>
+                <strong>Interactive Architecture &amp; DB Mind-Map Explorer</strong>
+                <small>Folders &amp; Files • 5-Portal Design • 27 MySQL Tables (V7.0)</small>
+            </div>
+        </div>
+
+        <nav class="mm-mode-tabs" role="tablist" aria-label="Mind Map Views">
+            <button type="button" class="mm-tab active" data-mode="files">📁 Folders &amp; Files</button>
+            <button type="button" class="mm-tab" data-mode="design">🛡 System Design &amp; Portals</button>
+            <button type="button" class="mm-tab" data-mode="database">🗄 Database &amp; 27 Tables</button>
+        </nav>
+
+        <div class="mm-tools">
+            <input type="search" id="mm-search" class="mm-search" placeholder="Search node, file, or table..." aria-label="Search nodes">
+            <div id="mm-search-results" class="mm-search-results hidden"></div>
+            <button type="button" class="mm-btn" id="btn-fit" title="Fit diagram to screen">⛶ Fit</button>
+            <button type="button" class="mm-btn" id="btn-zoom-out" title="Zoom out">−</button>
+            <span class="mm-zoom-label" id="zoom-label">100%</span>
+            <button type="button" class="mm-btn" id="btn-zoom-in" title="Zoom in">+</button>
+            <button type="button" class="mm-btn" id="btn-theme" title="Toggle Dark / Light">☀/🌙</button>
+        </div>
+    </header>
+
+    <div class="mm-filter-bar hidden" id="mm-db-filters">
+        <span class="mm-filter-title">Filter Cluster:</span>
+        <button type="button" class="mm-chip active" data-cluster="all">All (27)</button>
+        <button type="button" class="mm-chip" data-cluster="identity">Identity &amp; RBAC (10)</button>
+        <button type="button" class="mm-chip" data-cluster="content">Content &amp; Media (3)</button>
+        <button type="button" class="mm-chip" data-cluster="quiz">Quizzes &amp; Progress (5)</button>
+        <button type="button" class="mm-chip" data-cluster="qa">Q&amp;A &amp; Profanity (4)</button>
+        <button type="button" class="mm-chip" data-cluster="sec">Comms &amp; V7.0 Firewall (5)</button>
+    </div>
+
+    <main class="mm-workspace">
+        <div class="mm-viewport" id="mm-viewport" aria-label="Interactive Mind Map Canvas">
+            <div class="mm-stage" id="mm-stage">
+                <svg class="mm-edges" id="mm-edges" width="2600" height="1700"></svg>
+                <div class="mm-nodes" id="mm-nodes"></div>
+            </div>
+            <div class="mm-hint-bar">
+                <span>🖱 Drag canvas to pan</span>
+                <span>• Scroll wheel to zoom</span>
+                <span>• Hover node to highlight connections</span>
+                <span>• Click any node for deep details</span>
+            </div>
+        </div>
+
+        <aside class="mm-inspector" id="mm-inspector">
+            <div class="mm-insp-head">
+                <div>
+                    <span class="mm-badge" id="insp-badge">NODE</span>
+                    <h2 id="insp-title">Select Any Node</h2>
+                </div>
+                <button type="button" class="mm-btn" id="btn-close-insp" aria-label="Close inspector">✕</button>
+            </div>
+            <div class="mm-insp-body" id="insp-body">
+                <p class="mm-muted">Click any folder, PHP/JS/CSS file, security layer, or MySQL table on the canvas to read why it exists, inspect columns/functions, and jump along its relationships.</p>
+            </div>
+        </aside>
+    </main>
+
+    <script src="./mindmap.js"></script>
+</body>
+</html>

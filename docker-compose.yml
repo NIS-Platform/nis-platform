@@ -1,0 +1,38 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NIS_DB_HOST: db
+      NIS_DB_PORT: 3306
+      NIS_DB_NAME: nis_platform
+      NIS_DB_USER: nis_user
+      NIS_DB_PASS: nis_local_dev_2026
+      NIS_RECOVERY_KEY: NIS-DOCKER-DEV-KEY-2026
+      NIS_RECOVERY_PIN: "901921"
+      NIS_KEYRING_PASSCODE: NIS-DOCKER-DEV-KEYRING-2026
+    volumes:
+      - ./:/var/www/html
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: nis_platform
+      MYSQL_USER: nis_user
+      MYSQL_PASSWORD: nis_local_dev_2026
+      MYSQL_ROOT_PASSWORD: nis_root_dev_2026
+    volumes:
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - nis_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pnis_root_dev_2026"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  nis_mysql_data:

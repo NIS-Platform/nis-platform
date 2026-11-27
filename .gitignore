@@ -1,0 +1,24 @@
+# Local secret overrides & runtime install locks
+config/config.local.php
+config/.bootstrapped
+config/.nis_db_seal.json
+.env
+.env.*
+
+# Runtime GeoIP cache & student-uploaded private media
+uploads/.geo_cache/
+uploads/files/*
+uploads/photos/*
+uploads/quiz_images/*
+!uploads/files/.gitkeep
+!uploads/photos/.gitkeep
+!uploads/quiz_images/.gitkeep
+
+# OS, Editor & Dev clutter
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+node_modules/
+vendor/

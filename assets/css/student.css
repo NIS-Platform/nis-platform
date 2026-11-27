@@ -1,0 +1,818 @@
+/* ============================================================================
+ * منصة نظم المعلومات — Student Udemy-Style Learning Studio & Shielded Player CSS
+ * ============================================================================ */
+
+/* ==================== AUTH / LOGIN GATE ==================== */
+.auth-screen {
+    max-width: 500px;
+    margin: 42px auto;
+    padding: 0 16px;
+}
+.auth-card {
+    padding: 30px 26px;
+}
+.auth-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+.auth-header .brand-badge {
+    width: 56px;
+    height: 56px;
+    font-size: 1.15rem;
+    border-radius: 16px;
+    margin: 0 auto 14px;
+}
+.auth-header h1 {
+    margin: 0 0 6px;
+    font-size: 1.48rem;
+    font-weight: 800;
+}
+.auth-header p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* ==================== MAIN CONTAINER & HERO ==================== */
+.student-shell {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 22px;
+}
+.student-nav-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 22px;
+    overflow-x: auto;
+    max-width: 100%;
+    padding: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+}
+.nav-tab {
+    padding: 9px 16px;
+    border-radius: 11px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+.nav-tab:hover {
+    color: var(--text);
+    background: var(--surface-2);
+}
+.nav-tab.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+    color: var(--primary-fg);
+    box-shadow: 0 6px 16px -4px var(--primary-soft);
+}
+
+.catalog-hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--hero-grad);
+    color: var(--hero-fg);
+    border-radius: 24px;
+    padding: 32px 30px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-md);
+}
+.catalog-hero::before {
+    content: '';
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    right: -70px;
+    top: -110px;
+    background: rgba(255, 255, 255, 0.11);
+    pointer-events: none;
+}
+.catalog-hero > div { position: relative; z-index: 2; }
+.catalog-hero h2 { margin: 0 0 6px; font-size: 1.65rem; font-weight: 800; letter-spacing: -0.01em; }
+.catalog-hero p  { margin: 0; opacity: 0.9; font-size: 0.94rem; }
+.student-chip {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 16px;
+    padding: 14px 18px;
+    min-width: min(260px, 100%);
+    max-width: 100%;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+.student-chip small { display: block; opacity: 0.82; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+.student-chip strong { display: block; font-size: 1.02rem; margin-top: 3px; }
+
+/* ==================== SUBJECT CARDS GRID ==================== */
+.subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(305px, 100%), 1fr));
+    gap: 20px;
+}
+.subject-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.subject-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary);
+}
+.subject-banner {
+    position: relative;
+    overflow: hidden;
+    padding: 26px 22px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.subject-banner::after {
+    content: '';
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    right: -34px;
+    bottom: -55px;
+    background: rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+}
+.subject-icon {
+    position: relative;
+    z-index: 2;
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 1.08rem;
+    backdrop-filter: blur(8px);
+}
+.subject-code-pill {
+    position: relative;
+    z-index: 2;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    backdrop-filter: blur(6px);
+}
+.subject-body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 12px;
+}
+.subject-body h3 { margin: 0; font-size: 1.15rem; font-weight: 800; line-height: 1.3; }
+.subject-body p  { margin: 0; font-size: 0.85rem; color: var(--text-muted); flex: 1; line-height: 1.55; }
+.subject-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.subject-meta-chip {
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+.subject-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+}
+.subject-open-cta {
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.progress-bar-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    overflow: hidden;
+}
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--primary), var(--success));
+    transition: width 0.3s ease;
+}
+
+/* ==================== UDEMY COURSE PLAYER LAYOUT ==================== */
+.udemy-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 365px;
+    gap: 20px;
+    align-items: start;
+}
+.udemy-main { min-width: 0; }
+.udemy-sidebar {
+    position: sticky;
+    top: 76px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+}
+
+/* ==================== SHIELDED YOUTUBE PLAYER + CORNER WATERMARK ==================== */
+.player-shell {
+    position: relative;
+    width: 100%;
+    background: #060911;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    user-select: none;
+    -webkit-user-select: none;
+}
+.player-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #04070e;
+    overflow: hidden;
+}
+.player-iframe-host,
+.player-iframe-host iframe {
+    position: absolute;
+    left: 0;
+    top: -140px;
+    width: 100%;
+    height: calc(100% + 280px);
+    border: 0;
+    pointer-events: none; /* Prevents direct click-through to YouTube UI */
+}
+.player-shield {
+    position: absolute;
+    inset: 0;
+    z-index: 12;
+    cursor: pointer;
+    background: transparent;
+}
+.player-big-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--primary-fg);
+    border: 3px solid rgba(255, 255, 255, 0.85);
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.player-shell.playing .player-big-play {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.85);
+}
+
+/* Subtle OSD pill for keyboard shortcut feedback + Clean 16:9 Fullscreen stage */
+.player-osd {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 18;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(6, 9, 17, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+.player-osd.show {
+    opacity: 1;
+}
+.player-shell:fullscreen,
+.player-shell:-webkit-full-screen {
+    border-radius: 0;
+    border: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #000;
+}
+.player-shell:fullscreen .player-stage,
+.player-shell:-webkit-full-screen .player-stage {
+    width: min(100vw, calc((100vh - 68px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    margin: auto;
+}
+
+/* Full Clean End Curtain (blocks YouTube post-video recommendations completely) */
+.player-end-curtain,
+.player-ext-curtain {
+    position: absolute;
+    inset: 0;
+    z-index: 26;
+    background: rgba(5, 9, 18, 0.94);
+    backdrop-filter: blur(14px);
+    color: #fff;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 22px;
+    gap: 10px;
+}
+.player-shell.ended .player-end-curtain { display: flex; }
+.player-shell.ext-blocked .player-ext-curtain { display: flex; }
+.player-shell.ext-blocked .player-iframe-host { visibility: hidden !important; pointer-events: none !important; }
+
+/* Hard CSS Kill-Switch against Video Speed Controllers, Downloaders & Screen Recorders */
+.vsc-controller,
+[class*="vsc-controller"],
+[data-vscid],
+vsc-controller,
+[id*="idm_download"],
+.idm-download-bar,
+[class*="idm-download"],
+[class*="cococut"],
+[id*="cococut"],
+[class*="fetchv"],
+[id*="fetchv"],
+[class*="vdh-"],
+[id*="vdh-"],
+[class*="stream-recorder"],
+[id*="stream-recorder"],
+[id*="loom-companion"],
+[class*="loom-companion"],
+[id*="screencastify"],
+[class*="video-downloader"],
+[id*="savefrom"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Subtle Edge/Corner Watermark (Never blocks center!) */
+.player-watermark {
+    position: absolute;
+    z-index: 16;
+    pointer-events: none;
+    user-select: none;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: rgba(0, 0, 0, 0.42);
+    color: rgba(255, 255, 255, 0.56);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    transition: top 0.5s ease, bottom 0.5s ease, left 0.5s ease, right 0.5s ease;
+}
+.player-watermark.pos-tl { top: 12px; left: 12px; }
+.player-watermark.pos-tr { top: 12px; right: 12px; }
+.player-watermark.pos-bl { bottom: 14px; left: 12px; }
+.player-watermark.pos-br { bottom: 14px; right: 12px; }
+
+/* Anti-Capture Privacy Blur Curtain */
+.player-privacy-curtain {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    background: rgba(5, 9, 18, 0.92);
+    backdrop-filter: blur(18px);
+    color: #fff;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    gap: 10px;
+}
+.player-shell.protected-blur .player-privacy-curtain {
+    display: flex;
+}
+
+/* Custom Udemy-style Player Control Bar */
+.player-controls {
+    background: #0d1322;
+    color: #f8fafc;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.player-seek-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.player-seek {
+    flex: 1;
+    accent-color: var(--primary);
+    cursor: pointer;
+    height: 5px;
+}
+.player-time {
+    font-size: 0.76rem;
+    color: #cbd5e1;
+    min-width: 92px;
+    text-align: right;
+}
+.player-btn-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.pctrl-btn {
+    background: rgba(255, 255, 255, 0.09);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.pctrl-btn:hover { background: var(--primary); border-color: var(--primary); }
+.pctrl-select {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.pctrl-select option { color: #111; background: #fff; }
+.pctrl-vol { width: 72px; accent-color: var(--primary); cursor: pointer; }
+
+/* ==================== CURRICULUM ACCORDION (Right Sidebar) ==================== */
+.curriculum-head {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+}
+.curriculum-head h3 { margin: 0 0 6px; font-size: 0.98rem; font-weight: 800; }
+.sec-block { border-bottom: 1px solid var(--border); }
+.sec-block:last-child { border-bottom: none; }
+.sec-toggle {
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--surface-2);
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 0.88rem;
+}
+.sec-lectures { padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+.sec-block.collapsed .sec-lectures { display: none; }
+
+.lec-row {
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.lec-row:hover { background: var(--surface-2); }
+.lec-row.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+}
+.lec-row.locked {
+    opacity: 0.56;
+    cursor: not-allowed;
+}
+.lec-status-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    font-size: 0.76rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+}
+.lec-row.completed .lec-status-dot { background: var(--success-soft); color: var(--success); }
+.lec-row.active .lec-status-dot    { background: var(--primary); color: var(--primary-fg); }
+.lec-info { flex: 1; min-width: 0; }
+.lec-info strong { display: block; font-size: 0.86rem; line-height: 1.35; }
+.lec-info small  { display: flex; align-items: center; gap: 8px; margin-top: 3px; font-size: 0.74rem; color: var(--text-muted); }
+
+/* ==================== LECTURE TABS (Overview, Files, Quiz, Q&A) ==================== */
+.lecture-meta-bar {
+    margin-top: 16px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.lecture-meta-bar h2 { margin: 0 0 4px; font-size: 1.24rem; font-weight: 800; }
+.lecture-meta-bar .badge { white-space: normal; max-width: 100%; line-height: 1.35; }
+.lecture-tabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+    margin-top: 16px;
+    overflow-x: auto;
+}
+.lec-tab-btn {
+    padding: 11px 16px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+}
+.lec-tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+.lec-tab-panel { padding: 20px; }
+
+/* ==================== ATTACHMENTS GALLERY & TXT READER ==================== */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.photo-tile {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface-2);
+    cursor: pointer;
+}
+.photo-tile img { width: 100%; height: 135px; object-fit: cover; }
+.photo-tile-cap { padding: 8px 10px; font-size: 0.78rem; font-weight: 700; }
+
+.txt-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+.txt-card-head {
+    padding: 10px 14px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.txt-pre {
+    margin: 0;
+    padding: 14px;
+    max-height: 280px;
+    overflow: auto;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: var(--surface);
+}
+
+/* ==================== COMMENTS & Q&A ==================== */
+.comment-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+}
+.comment-card.pinned { border-color: var(--accent); background: var(--accent-soft); }
+.comment-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+.comment-body {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.comment-replies {
+    margin-top: 12px;
+    padding-left: 16px;
+    border-left: 3px solid var(--primary-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.reply-bubble {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 13px;
+}
+
+/* ==================== QUIZ RUNNER ==================== */
+.quiz-question-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    background: var(--surface-2);
+}
+.quiz-opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    margin-top: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.quiz-opt:hover { border-color: var(--primary); }
+.quiz-opt.selected { border-color: var(--primary); background: var(--primary-soft); }
+.quiz-opt.correct  { border-color: var(--success); background: var(--success-soft); }
+.quiz-opt.wrong    { border-color: var(--danger); background: var(--danger-soft); }
+
+/* ==================== CHAT & CONTACT PAGE ==================== */
+.chat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 430px;
+    overflow-y: auto;
+    padding: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+}
+.chat-msg {
+    max-width: 82%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    align-self: flex-start;
+}
+.chat-msg.mine {
+    align-self: flex-end;
+    background: var(--primary);
+    color: var(--primary-fg);
+    border-color: var(--primary);
+}
+.chat-msg small { display: block; font-size: 0.72rem; opacity: 0.78; margin-top: 4px; }
+
+.contact-main { max-width: 920px; margin: 36px auto; padding: 0 18px 50px; }
+.contact-hero { padding: 34px 28px; text-align: center; }
+.contact-eyebrow {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+.contact-hero h1 { margin: 0 0 8px; font-size: 1.7rem; }
+.contact-subtitle { color: var(--text-muted); margin: 0 auto 26px; max-width: 600px; }
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    text-align: left;
+}
+.contact-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    background: var(--surface-2);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.contact-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    color: #fff;
+}
+.contact-icon.wa   { background: #16A34A; }
+.contact-icon.tel  { background: var(--primary); }
+.contact-icon.mail { background: var(--accent); color: var(--accent-ink); }
+.contact-meta { display: flex; flex-direction: column; gap: 8px; }
+.contact-label { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+.contact-hours-box {
+    margin-top: 22px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
+    .udemy-layout { grid-template-columns: 1fr; }
+    .udemy-sidebar { position: static; max-height: none; }
+}
+@media (max-width: 768px) {
+    .student-shell { padding: 14px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .catalog-hero { padding: 20px 18px; }
+    .player-controls { padding: 8px 10px; gap: 7px; }
+    .player-btn-row { gap: 6px; }
+    .pctrl-btn { padding: 6px 8px; font-size: 0.74rem; }
+    .pctrl-vol { width: 54px; }
+    .player-big-play { width: 54px; height: 54px; font-size: 1.2rem; }
+    .lecture-meta-bar { flex-direction: column; align-items: stretch; padding: 14px 15px; }
+}

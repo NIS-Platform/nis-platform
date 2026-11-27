@@ -1,0 +1,9 @@
+# Block ALL direct web access to uploaded files (must go through authenticated download.php)
+Options -Indexes -ExecCGI
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
